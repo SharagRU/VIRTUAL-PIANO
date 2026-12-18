@@ -1,44 +1,38 @@
-# SYNTH-80 (JS-80 Web Synthesizer)
+# MUSICALVERSE
 
-A single-file, browser-based polyphonic analog synthesizer simulation built with HTML, CSS, and vanilla JavaScript on top of the Web Audio API.
+A single-file, zero-build web music suite built with HTML, CSS, and vanilla JavaScript on top of the Web Audio API[cite: 2]. It combines a multi-octave piano studio, a 4-lane rhythm arcade, a synth sound lab, and a local performance analyst[cite: 2].
 
-- **Live Demo:** [sharag.com/projects/music.html](https://sharag.com/projects/music.html)
-- **Entry File:** `music.html`
+## Modes & Features
 
-## Features
-
-- **25-Key Interactive Keyboard (C3–C5):** Dynamically rendered white and black keys with mouse, touch, and QWERTY keyboard support, plus a live polyphony counter.
-- **Oscillator & Octave Shift:** Switch between `sine`, `square`, `sawtooth`, and `triangle` waveforms and shift octaves from `-2` to `+2`.
-- **ADSR Envelope:** Real-time Attack, Decay, Sustain, and Release shaping per voice.
-- **Biquad Filter:** Toggle between Low-Pass (`LP`) and High-Pass (`HP`) modes with Cutoff Frequency (`20–12000 Hz`) and Resonance (`Q`).
-- **Effects & Visualizer:** Built-in Delay Time control, Reverb slider, Master Volume, and a real-time `<canvas>` time-domain oscilloscope.
-- **Presets:** One-click sound presets (*Classic Lead*, *Warm Pad*, *Pluck / Marimba*, *Punchy Bass*, *8-Bit Square*).
+- **Free Play:** 61-key interactive piano range (`C2`–`C7`, MIDI `36`–`96`) with pointer glide/sustain, octave shifting (`1`–`5`), scale lock (*Major*, *Minor*, *Pentatonic*, *Blues*), pitch bend, and a record/loop recorder[cite: 2].
+- **Rhythm Arcade:** 4-lane gameplay across 5 built-in tracks (*Neon Drift*, *Ultraviolet*, *Chrome Hearts*, *Midnight Circuit*, *Quantum Rain*), 4 difficulties (*Beginner*–*Expert*), modifiers (*Mirror*, *Blind*, *Hyper*, *Slow*), tap/hold/slide notes, synthesized kick & bass backing, grades (`S`–`D`), and post-run timing diagnostics[cite: 2].
+- **Sound Lab:** Multi-oscillator instrument presets (*Grand Piano*, *Electric Piano*, *Synthwave Lead*, *Ambient Pad*, *Organ*, *Celesta*, *Bass Synth*, *Strings*), waveform overrides (`instrument`, `sine`, `triangle`, `sawtooth`, `square`), live ADSR envelope canvas, spectrum bars, and custom presets saved to `localStorage`[cite: 2].
+- **Stats:** Persistent tracking in `localStorage` (`nv_st`) covering play time, note range, intervals, max polyphony, estimated tonal centre, pitch-class distribution, accuracy trend, and recent arcade runs[cite: 2].
+- **Settings & Visuals:** Master volume, particle/key-label toggles, audio engine reset, 3D octahedron home visual, perspective grid, frequency bars, and `prefers-reduced-motion` support[cite: 2].
 
 ## Getting Started
 
-1. Open `https://sharag.com/projects/music.html` directly in a modern browser, or open `music.html` locally.
-2. Click/tap a key (or click **Audio Engine Active**) to initialize the Web Audio context if your browser suspends autoplay.
+1. Open `musicalverse.html` directly in a modern browser (or serve it from any static HTTP server)[cite: 2].
+2. Click, tap, or press a key to unlock and initialize the Web Audio context[cite: 2].
 
 ## Controls
 
-### Keyboard Bindings
+### Global Shortcuts
+- `1` / `2` / `3` / `4` — Jump to **Play**, **Arcade**, **Lab**, or **Stats** from Home[cite: 2].
+- `Esc` — Quit an active arcade run or return to Home[cite: 2].
 
-| Keys | Notes (Base C3–F4) |
-| `A` `S` `D` `F` `G` `H` `J` `K` `L` `;` `'` | White keys (C3, D3, E3, F3, G3, A3, B3, C4, D4, E4, F4) |
-| `W` `E` `T` `Y` `U` `O` `P` | Sharp/black keys (C#3, D#3, F#3, G#3, A#3, C#4, D#4) |
+### Free Play & Sound Lab
+- **Lower row (`Z S X D C V G B H N J M , L . ; /`):** Base octave notes[cite: 2].
+- **Upper row (`Q 2 W 3 E R 5 T 6 Y 7 U I 9 O 0 P`):** Upper octave notes[cite: 2].
+- `↑` / `↓` — Shift octave[cite: 2].
+- `Space` — Hold sustain pedal[cite: 2].
+- **Mouse / Touch:** Click, drag across keys to glide, or use the Pitch bend slider[cite: 2].
 
-### Pointer & Controls
-- **Mouse / Touch:** Click, drag across keys (`mouseenter` while left-button held), or tap keys to play.
-- **Top Bar:** Select a preset, adjust Master Volume, or resume the audio engine.
-- **Panels:** Tune Oscillator waveform/octave, ADSR sliders, LP/HP Filter, Reverb/Delay sliders, and watch the scope.
+### Rhythm Arcade
+- `1` `2` `3` `4` (or tap/drag across the 4 lanes) — Hit taps, hold bars, and slide notes[cite: 2].
+- `Enter` — Start the selected song from the arcade menu[cite: 2].
 
-## Tech Stack & Dependencies
+## Tech Stack & Storage
 
-- **Core:** HTML5, CSS3, Vanilla JavaScript (Web Audio API: `AudioContext`, `OscillatorNode`, `BiquadFilterNode`, `GainNode`, `DelayNode`, `ConvolverNode`, `AnalyserNode`).
-- **CDN Assets (loaded in `music.html`):** Tailwind CSS (`cdn.tailwindcss.com`) and Font Awesome (`6.4.0`).
-
-## Notes & Known Quirks in Current Code
-
-- **Reverb & Delay sliders:** `reverb` and `delay` update `synthState` and UI labels, while `convolverNode` uses a static 1.5s impulse response and `delayNode` uses a fixed `0.3` feedback gain rather than live slider modulation.
-- **Window resize:** Resizing the browser re-renders the keyboard via `renderKeyboard()`, which can clear active key styling mid-note.
-- **Audio unlock:** Clicking the header button calls `initAudioEngine()` / `resume()`, though its label stays `"Audio Engine Active"`.
+- **Frontend & Audio:** HTML5, CSS3, Vanilla JS, Web Audio API (`AudioContext`, `BiquadFilterNode`, `WaveShaperNode`, `DelayNode`, `ConvolverNode`, `DynamicsCompressorNode`, `AnalyserNode`), Google Fonts (*Space Grotesk*, *Unbounded*)[cite: 2].
+- **Persistence:** `localStorage` keys `nv_st` (stats), `nv_presets` (custom lab presets), and `nv4_<song>_<diff>` (arcade best scores)[cite: 2].
